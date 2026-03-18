@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Nexus Mall — Where Every Wish Comes True</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #08080C;
+  --near-black: #0E0E16;
+  --dark: #141420;
+  --card-bg: #1A1A28;
+  --border: rgba(255,255,255,0.07);
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dim: rgba(201,168,76,0.15);
+  --white: #FAFAF8;
+  --off-white: #F0EDE6;
+  --muted: #7A7A8A;
+  --light-border: rgba(201,168,76,0.2);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Outfit',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5rem;
+  transition:background 0.4s, backdrop-filter 0.4s;
+}
+nav.scrolled{
+  background:rgba(8,8,12,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--light-border);
+}
+.nav-logo{
+  font-family:'Italiana',serif;
+  font-size:1.6rem;
+  letter-spacing:0.1em;
+  color:var(--white);
+  text-decoration:none;
+}
+.nav-logo span{color:var(--gold);}
+.nav-center{
+  display:flex;gap:3rem;list-style:none;
+  position:absolute;left:50%;transform:translateX(-50%);
+}
+.nav-center a{
+  font-size:0.75rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.15em;
+  color:rgba(250,250,248,0.55);
+  text-decoration:none;
+  transition:color 0.2s;
+}
+.nav-center a:hover{color:var(--gold);}
+.nav-right{display:flex;align-items:center;gap:1.5rem;}
+.nav-icon-btn{
+  width:40px;height:40px;
+  border:1px solid var(--border);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;cursor:pointer;
+  background:transparent;color:var(--white);
+  transition:border-color 0.2s,background 0.2s;
+}
+.nav-icon-btn:hover{border-color:var(--gold);background:var(--gold-dim);}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  position:relative;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=1800&q=80') center/cover no-repeat;
+  filter:brightness(0.35) saturate(0.8);
+  transform:scale(1.05);
+  animation:slowZoom 20s ease infinite alternate;
+}
+@keyframes slowZoom{from{transform:scale(1.05);}to{transform:scale(1.12);}}
+.hero-gradient{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    135deg,
+    rgba(8,8,12,0.9) 0%,
+    rgba(8,8,12,0.5) 50%,
+    rgba(8,8,12,0.8) 100%
+  );
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 5rem;
+  max-width:760px;
+  animation:fadeUp 1s ease both;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.75rem;
+  font-size:0.7rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.25em;
+  color:var(--gold);
+  margin-bottom:1.5rem;
+}
+.hero-tag::before{content:'';width:40px;height:1px;background:var(--gold);}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,8vw,7rem);
+  font-weight:600;
+  line-height:1;
+  letter-spacing:-0.01em;
+  margin-bottom:1.5rem;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--gold);
+  display:block;
+}
+.hero-desc{
+  font-size:1rem;line-height:1.85;
+  color:rgba(250,250,248,0.6);
+  max-width:480px;
+  margin-bottom:3rem;
+}
+.hero-actions{display:flex;gap:1.25rem;flex-wrap:wrap;}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  background:var(--gold);color:var(--black);
+  padding:0.9rem 2.25rem;
+  font-size:0.8rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.12em;
+  text-decoration:none;
+  transition:background 0.2s,transform 0.2s;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-outline-white{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  background:transparent;color:var(--white);
+  padding:0.9rem 2.25rem;
+  font-size:0.8rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.12em;
+  text-decoration:none;
+  border:1px solid rgba(250,250,248,0.3);
+  transition:border-color 0.2s,color 0.2s;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+.btn-outline-white:hover{border-color:var(--gold);color:var(--gold);}
+
+/* hero stats bottom strip */
+.hero-stats-bar{
+  position:absolute;bottom:0;left:0;right:0;z-index:3;
+  background:rgba(8,8,12,0.8);
+  backdrop-filter:blur(10px);
+  border-top:1px solid var(--light-border);
+  display:flex;
+}
+.hstat{
+  flex:1;padding:1.5rem 2rem;
+  text-align:center;
+  border-right:1px solid var(--border);
+}
+.hstat:last-child{border-right:none;}
+.hstat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:700;
+  color:var(--gold);line-height:1;
+  display:block;margin-bottom:0.25rem;
+}
+.hstat-lbl{
+  font-size:0.65rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.18em;
+  color:var(--muted);
+}
+
+/* ─── SHARED SECTION STYLES ─── */
+section{padding:7rem 5rem;}
+.sec-eyebrow{
+  font-size:0.68rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.25em;
+  color:var(--gold);
+  display:flex;align-items:center;gap:0.75rem;
+  margin-bottom:0.75rem;
+}
+.sec-eyebrow::before{content:'';width:30px;height:1px;background:var(--gold);}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4.5vw,3.5rem);
+  font-weight:600;line-height:1.1;
+  margin-bottom:0.75rem;
+}
+.sec-title span{color:var(--gold);font-style:italic;}
+.sec-sub{
+  font-size:0.92rem;line-height:1.85;
+  color:var(--muted);max-width:520px;
+  margin-bottom:3.5rem;
+}
+
+/* ─── FEATURED STORES ─── */
+#stores{background:var(--near-black);}
+.stores-filter{
+  display:flex;gap:0.75rem;flex-wrap:wrap;
+  margin-bottom:2.5rem;
+}
+.sfbtn{
+  font-size:0.72rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.12em;
+  padding:0.45rem 1.25rem;
+  background:transparent;color:var(--muted);
+  border:1px solid var(--border);
+  cursor:pointer;transition:all 0.2s;
+  clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+}
+.sfbtn.active,.sfbtn:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+
+.stores-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.5rem;
+}
+.store-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  overflow:hidden;
+  transition:transform 0.3s,border-color 0.3s;
+}
+.store-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--light-border);
+}
+.store-card.hidden{display:none;}
+
+.store-img{
+  width:100%;aspect-ratio:4/3;
+  object-fit:cover;
+  filter:brightness(0.85);
+  transition:filter 0.4s,transform 0.4s;
+  display:block;
+}
+.store-card:hover .store-img{filter:brightness(1);transform:scale(1.04);}
+.store-img-wrap{overflow:hidden;position:relative;}
+
+.store-tag{
+  position:absolute;top:0.75rem;left:0.75rem;
+  font-size:0.58rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.15em;
+  padding:0.2rem 0.65rem;
+  background:var(--gold);color:var(--black);
+}
+.store-floor-badge{
+  position:absolute;bottom:0.75rem;right:0.75rem;
+  font-size:0.58rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.12em;
+  padding:0.2rem 0.55rem;
+  background:rgba(8,8,12,0.85);
+  color:var(--gold);
+  border:1px solid var(--light-border);
+}
+.store-body{padding:1.25rem;}
+.store-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:700;
+  margin-bottom:0.2rem;letter-spacing:0.02em;
+}
+.store-category{
+  font-size:0.68rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.15em;
+  color:var(--gold);margin-bottom:0.6rem;
+}
+.store-desc{
+  font-size:0.78rem;line-height:1.65;
+  color:var(--muted);margin-bottom:1rem;
+}
+.store-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:0.75rem;
+  border-top:1px solid var(--border);
+}
+.store-hours{
+  font-size:0.65rem;color:var(--muted);
+  display:flex;align-items:center;gap:0.35rem;
+}
+.store-rating{
+  display:flex;align-items:center;gap:0.3rem;
+  font-size:0.72rem;font-weight:600;color:var(--gold);
+}
+
+/* ─── MALL HIGHLIGHTS / HERO STRIP ─── */
+#highlights{
+  background:var(--dark);
+  padding:0;
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:600px;
+}
+.highlight-visual{
+  position:relative;overflow:hidden;
+}
+.highlight-visual img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:brightness(0.6);
+  transition:transform 0.6s;
+}
+.highlight-visual:hover img{transform:scale(1.04);}
+.highlight-visual-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,8,12,0.8) 0%,transparent 60%);
+}
+.highlight-label{
+  position:absolute;bottom:2rem;left:2rem;right:2rem;
+}
+.hl-tag{
+  font-size:0.62rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.2em;
+  color:var(--gold);margin-bottom:0.5rem;
+}
+.hl-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:600;
+  line-height:1.2;
+}
+.highlight-info{
+  display:grid;grid-template-rows:1fr 1fr;
+}
+.hinfo-card{
+  padding:3rem;
+  display:flex;flex-direction:column;justify-content:center;
+  border-bottom:1px solid var(--border);
+  border-left:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+  transition:background 0.3s;
+}
+.hinfo-card:last-child{border-bottom:none;}
+.hinfo-card:hover{background:rgba(201,168,76,0.04);}
+.hinfo-card::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;
+  width:3px;background:var(--gold);
+  transform:scaleY(0);
+  transform-origin:bottom;
+  transition:transform 0.3s;
+}
+.hinfo-card:hover::before{transform:scaleY(1);}
+.hinfo-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.5rem;font-weight:700;
+  color:var(--gold);line-height:1;
+  margin-bottom:0.5rem;
+}
+.hinfo-title{
+  font-size:1.1rem;font-weight:600;
+  margin-bottom:0.5rem;
+}
+.hinfo-desc{font-size:0.82rem;color:var(--muted);line-height:1.7;}
+
+/* ─── FLOOR GUIDE ─── */
+#floors{background:var(--near-black);}
+.floors-layout{
+  display:grid;grid-template-columns:280px 1fr;
+  gap:3rem;align-items:start;
+}
+.floor-tabs{display:flex;flex-direction:column;gap:0.5rem;}
+.floor-tab{
+  padding:1rem 1.5rem;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--muted);
+  text-align:left;
+  cursor:pointer;
+  transition:all 0.2s;
+  display:flex;align-items:center;gap:1rem;
+  font-family:'Outfit',sans-serif;
+}
+.floor-tab:hover,.floor-tab.active{
+  background:var(--gold-dim);
+  border-color:var(--light-border);
+  color:var(--white);
+}
+.floor-tab.active .ftab-num{color:var(--gold);}
+.ftab-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:700;
+  color:var(--muted);min-width:32px;
+  transition:color 0.2s;
+}
+.ftab-info{}
+.ftab-name{font-size:0.85rem;font-weight:600;letter-spacing:0.05em;}
+.ftab-stores{font-size:0.65rem;color:var(--muted);margin-top:2px;}
+
+.floor-content{display:none;}
+.floor-content.active{display:block;}
+.floor-header{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-bottom:none;
+  padding:2rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.floor-header-left{}
+.fh-level{
+  font-size:0.65rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.2em;
+  color:var(--gold);margin-bottom:0.3rem;
+}
+.fh-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:700;
+}
+.fh-desc{font-size:0.82rem;color:var(--muted);margin-top:0.25rem;}
+.floor-stores-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--border);
+}
+.floor-store-item{
+  padding:1.25rem;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0.75rem;
+  transition:background 0.2s;
+}
+.floor-store-item:hover{background:var(--gold-dim);}
+.floor-store-item:nth-child(3n){border-right:none;}
+.fsi-icon{font-size:1.5rem;}
+.fsi-name{font-size:0.82rem;font-weight:600;}
+.fsi-cat{font-size:0.62rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-top:2px;}
+/* ─── DINING ─── */
+#dining{background:var(--black);}
+.dining-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:1.5rem;
+}
+.dining-card{
+  position:relative;
+  border:1px solid var(--border);
+  overflow:hidden;
+  transition:border-color 0.3s;
+}
+.dining-card:hover{border-color:var(--light-border);}
+.dining-card:first-child{
+  grid-row:span 2;
+}
+.dining-img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:brightness(0.7) saturate(0.9);
+  transition:filter 0.4s,transform 0.4s;
+  display:block;
+  min-height:220px;
+}
+.dining-card:first-child .dining-img{min-height:500px;}
+.dining-card:hover .dining-img{filter:brightness(0.9);transform:scale(1.03);}
+.dining-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,8,12,0.9) 0%,transparent 55%);
+}
+.dining-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:1.5rem;
+}
+.di-type{
+  font-size:0.62rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.18em;
+  color:var(--gold);margin-bottom:0.4rem;
+}
+.di-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:700;
+  margin-bottom:0.3rem;
+}
+.dining-card:first-child .di-name{font-size:1.65rem;}
+.di-desc{
+  font-size:0.75rem;line-height:1.6;
+  color:rgba(250,250,248,0.65);
+  margin-bottom:0.75rem;
+}
+.di-meta{
+  display:flex;gap:1rem;align-items:center;
+}
+.di-tag{
+  font-size:0.58rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.1em;
+  padding:0.18rem 0.55rem;
+  border:1px solid rgba(201,168,76,0.4);
+  color:var(--gold);
+}
+
+/* ─── OFFERS / PROMOTIONS ─── */
+#offers{background:var(--near-black);}
+.offers-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1.5rem;
+}
+.offer-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;
+  transition:border-color 0.3s;
+  min-height:220px;
+}
+.offer-card:hover{border-color:var(--light-border);}
+.offer-card:first-child{
+  grid-column:span 2;
+  grid-template-columns:1fr 1fr;
+}
+.offer-img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:brightness(0.75) saturate(0.85);
+  display:block;
+  min-height:220px;
+  transition:filter 0.4s;
+}
+.offer-card:hover .offer-img{filter:brightness(0.95);}
+.offer-body{
+  padding:2rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.offer-badge{
+  display:inline-block;
+  font-size:0.6rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.2em;
+  padding:0.25rem 0.65rem;
+  background:var(--gold);color:var(--black);
+  margin-bottom:1rem;
+  align-self:flex-start;
+}
+.offer-discount{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:700;
+  color:var(--gold);line-height:1;
+  margin-bottom:0.5rem;
+}
+.offer-title{
+  font-size:1rem;font-weight:600;
+  margin-bottom:0.5rem;
+}
+.offer-desc{font-size:0.78rem;line-height:1.65;color:var(--muted);margin-bottom:1.25rem;}
+.offer-validity{
+  font-size:0.65rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.12em;
+  color:var(--gold);opacity:0.7;
+}
+
+/* ─── AMENITIES ─── */
+#amenities{background:var(--dark);}
+.amenities-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1.25rem;
+}
+.amenity-card{
+  padding:2rem 1.5rem;
+  border:1px solid var(--border);
+  background:var(--card-bg);
+  transition:all 0.3s;
+  position:relative;
+  overflow:hidden;
+}
+.amenity-card:hover{
+  border-color:var(--light-border);
+  background:rgba(201,168,76,0.05);
+  transform:translateY(-4px);
+}
+.amenity-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--gold);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.3s;
+}
+.amenity-card:hover::after{transform:scaleX(1);}
+.amenity-icon{font-size:2.25rem;margin-bottom:1rem;display:block;}
+.amenity-name{
+  font-size:0.95rem;font-weight:700;
+  margin-bottom:0.4rem;letter-spacing:0.03em;
+}
+.amenity-desc{font-size:0.78rem;line-height:1.65;color:var(--muted);}
+/* ─── EVENTS ─── */
+#events{background:var(--near-black);}
+.events-list{display:flex;flex-direction:column;gap:1px;border:1px solid var(--border);}
+.event-row{
+  display:grid;
+  grid-template-columns:120px 1fr auto;
+  gap:2rem;align-items:center;
+  padding:1.5rem 2rem;
+  background:var(--card-bg);
+  border-bottom:1px solid var(--border);
+  transition:background 0.2s;
+}
+.event-row:last-child{border-bottom:none;}
+.event-row:hover{background:rgba(201,168,76,0.04);}
+.event-date-box{
+  text-align:center;
+  border:1px solid var(--light-border);
+  padding:0.75rem;
+}
+.event-month{
+  font-size:0.6rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.2em;
+  color:var(--gold);
+}
+.event-day{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.25rem;font-weight:700;
+  color:var(--white);line-height:1;
+}
+.event-info{}
+.event-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-weight:700;
+  margin-bottom:0.25rem;
+}
+.event-details{font-size:0.75rem;color:var(--muted);}
+.event-type-tag{
+  font-size:0.62rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.12em;
+  padding:0.25rem 0.7rem;
+  border:1px solid;
+  white-space:nowrap;
+}
+.tag-sale{border-color:var(--gold);color:var(--gold);}
+.tag-event{border-color:#4A90D9;color:#4A90D9;}
+.tag-food{border-color:#D9704A;color:#D9704A;}
+.tag-entertainment{border-color:#8A4AD9;color:#8A4AD9;}
+
+/* ─── MAP / LOCATION ─── */
+#location{background:var(--black);}
+.location-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:start;
+}
+.location-map{
+  position:relative;
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  overflow:hidden;
+  aspect-ratio:4/3;
+}
+.location-map img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:grayscale(80%) brightness(0.5) sepia(20%);
+  opacity:0.7;
+}
+.map-pin{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:48px;height:48px;
+  background:var(--gold);
+  border-radius:50% 50% 50% 0;
+  transform:translate(-50%,-50%) rotate(-45deg);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 12px rgba(201,168,76,0.2);
+  animation:pinPulse 2s ease infinite;
+}
+.map-pin::after{
+  content:'📍';
+  transform:rotate(45deg);
+  font-size:1.1rem;
+}
+@keyframes pinPulse{
+  0%,100%{box-shadow:0 0 0 12px rgba(201,168,76,0.2);}
+  50%{box-shadow:0 0 0 20px rgba(201,168,76,0.05);}
+}
+.map-overlay-label{
+  position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;
+  background:rgba(8,8,12,0.9);
+  border:1px solid var(--light-border);
+  padding:1rem 1.25rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.mol-icon{font-size:1.5rem;}
+.mol-address{font-size:0.8rem;line-height:1.5;color:rgba(250,250,248,0.8);}
+.mol-address strong{color:var(--gold);display:block;font-size:0.85rem;}
+
+.location-info{}
+.info-block{
+  padding:1.5rem 0;
+  border-bottom:1px solid var(--border);
+}
+.info-block:last-child{border-bottom:none;}
+.ib-label{
+  font-size:0.62rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.2em;
+  color:var(--gold);margin-bottom:0.5rem;
+}
+.ib-content{font-size:0.88rem;line-height:1.8;color:rgba(250,250,248,0.75);}
+.hours-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0.25rem 1.5rem;
+}
+.hrow{
+  display:flex;justify-content:space-between;
+  font-size:0.82rem;padding:0.2rem 0;
+}
+.hrow-day{color:var(--muted);}
+.hrow-time{color:var(--white);font-weight:500;}
+.hrow.today .hrow-day,.hrow.today .hrow-time{color:var(--gold);}
+/* ─── GALLERY ─── */
+#gallery{background:var(--near-black);padding-bottom:0;}
+.gallery-title-row{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:2rem;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:240px 240px;
+  gap:4px;
+}
+.gimg{overflow:hidden;cursor:pointer;}
+.gimg img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:brightness(0.75) saturate(0.9);
+  transition:filter 0.4s,transform 0.5s;
+  display:block;
+}
+.gimg:hover img{filter:brightness(1);transform:scale(1.06);}
+.g1{grid-column:span 5;grid-row:span 2;}
+.g2{grid-column:span 4;}
+.g3{grid-column:span 3;}
+.g4{grid-column:span 3;}
+.g5{grid-column:span 4;}
+.g6{grid-column:span 5;grid-row:span 1;}
+
+/* ─── NEWSLETTER ─── */
+#newsletter{
+  background:linear-gradient(135deg, var(--dark) 0%, var(--card-bg) 100%);
+  border-top:1px solid var(--light-border);
+  padding:5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+#newsletter::before{
+  content:'';
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.nl-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.5rem;font-weight:600;
+  margin-bottom:0.75rem;
+  position:relative;
+}
+.nl-sub{
+  font-size:0.9rem;color:var(--muted);
+  max-width:440px;margin:0 auto 2rem;
+  line-height:1.75;position:relative;
+}
+.nl-form{
+  display:flex;gap:0;max-width:480px;margin:0 auto;
+  position:relative;
+}
+.nl-input{
+  flex:1;padding:0.9rem 1.5rem;
+  background:rgba(250,250,248,0.06);
+  border:1px solid var(--border);
+  border-right:none;
+  color:var(--white);
+  font-family:'Outfit',sans-serif;
+  font-size:0.85rem;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.nl-input::placeholder{color:var(--muted);}
+.nl-input:focus{border-color:var(--light-border);}
+.nl-btn{
+  padding:0.9rem 1.75rem;
+  background:var(--gold);color:var(--black);
+  border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;
+  font-size:0.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.12em;
+  transition:background 0.2s;
+}
+.nl-btn:hover{background:var(--gold-light);}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--black);
+  border-top:1px solid var(--border);
+  padding:4rem 5rem 2rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:4rem;margin-bottom:3rem;
+}
+.footer-brand-col{}
+.footer-logo{
+  font-family:'Italiana',serif;
+  font-size:1.8rem;letter-spacing:0.1em;
+  color:var(--white);margin-bottom:1rem;
+  display:block;
+}
+.footer-logo span{color:var(--gold);}
+.footer-about{font-size:0.82rem;line-height:1.8;color:var(--muted);max-width:280px;}
+.footer-social{display:flex;gap:0.75rem;margin-top:1.5rem;}
+.fsoc{
+  width:36px;height:36px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;cursor:pointer;
+  transition:all 0.2s;text-decoration:none;color:var(--muted);
+}
+.fsoc:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);}
+.footer-col-title{
+  font-size:0.65rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.2em;
+  color:var(--gold);margin-bottom:1.25rem;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.footer-links a{
+  font-size:0.82rem;color:var(--muted);
+  text-decoration:none;transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--gold);}
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:0.72rem;color:var(--muted);}
+.footer-legal{display:flex;gap:2rem;list-style:none;}
+.footer-legal a{font-size:0.72rem;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.footer-legal a:hover{color:var(--gold);}
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(32px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.reveal{
+  opacity:0;transform:translateY(24px);
+  transition:opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ─── BACK TO TOP ─── */
+#btt{
+  position:fixed;bottom:2rem;right:2rem;z-index:400;
+  width:44px;height:44px;
+  background:var(--gold);color:var(--black);
+  border:none;cursor:pointer;font-size:1.1rem;
+  display:none;align-items:center;justify-content:center;
+  clip-path:polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%);
+  transition:background 0.2s,transform 0.2s;
+}
+#btt:hover{background:var(--gold-light);transform:translateY(-3px);}
+#btt.show{display:flex;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1200px){
+  .stores-grid{grid-template-columns:repeat(3,1fr);}
+  .amenities-grid{grid-template-columns:repeat(3,1fr);}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2.5rem;}
+}
+@media(max-width:900px){
+  section{padding:4rem 2rem;}
+  nav{padding:0 1.5rem;}
+  .nav-center{display:none;}
+  .hero-content{padding:0 2rem;}
+  .hero-stats-bar{flex-wrap:wrap;}
+  .hstat{min-width:50%;}
+  #highlights{grid-template-columns:1fr;}
+  .stores-grid{grid-template-columns:repeat(2,1fr);}
+  .floors-layout{grid-template-columns:1fr;}
+  .floor-tabs{flex-direction:row;overflow-x:auto;flex-wrap:nowrap;}
+  .floor-tab{min-width:140px;}
+  .dining-grid{grid-template-columns:1fr 1fr;}
+  .dining-card:first-child{grid-column:span 2;}
+  .offers-grid{grid-template-columns:1fr;}
+  .offer-card:first-child{grid-column:span 1;}
+  .amenities-grid{grid-template-columns:repeat(2,1fr);}
+  .location-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(6,1fr);grid-template-rows:200px 200px;}
+  .g1{grid-column:span 6;grid-row:span 1;}
+  .g2,.g3,.g4,.g5,.g6{grid-column:span 3;}
+  footer,#newsletter{padding:3rem 2rem;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .event-row{grid-template-columns:80px 1fr;gap:1rem;}
+  .event-type-tag{display:none;}
+}
+@media(max-width:560px){
+  .stores-grid{grid-template-columns:1fr 1fr;}
+  .dining-grid{grid-template-columns:1fr;}
+  .dining-card:first-child{grid-column:span 1;}
+  .amenities-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .g1,.g2,.g3,.g4,.g5,.g6{grid-column:span 1;grid-row:span 1;}
+  .offer-card{grid-template-columns:1fr;}
+  .offer-img{min-height:160px;max-height:180px;}
+  .floor-stores-grid{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Grand <span>Nexus</span></a>
+  <ul class="nav-center">
+    <li><a href="#stores">Stores</a></li>
+    <li><a href="#floors">Floor Guide</a></li>
+    <li><a href="#dining">Dining</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#location">Visit Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-icon-btn" title="Search">🔍</button>
+    <button class="nav-icon-btn" title="Wishlist">🤍</button>
+    <button class="nav-icon-btn" title="Account">👤</button>
+  </div>
+</nav>
+<!-- ─── HERO ─── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Hyderabad's Premier Destination</div>
+    <h1>
+      Experience<br>
+      <em>Shopping Redefined</em>
+    </h1>
+    <p class="hero-desc">Grand Nexus Mall — where 350+ world-class brands, gourmet dining, entertainment, and luxury experiences come together under one magnificent roof.</p>
+    <div class="hero-actions">
+      <a href="#stores" class="btn-gold">🛍 Explore Stores</a>
+      <a href="#offers" class="btn-outline-white">🎁 Today's Offers</a>
+    </div>
+  </div>
+  <div class="hero-stats-bar">
+    <div class="hstat"><span class="hstat-num">350+</span><span class="hstat-lbl">Premium Stores</span></div>
+    <div class="hstat"><span class="hstat-num">6</span><span class="hstat-lbl">Floors</span></div>
+    <div class="hstat"><span class="hstat-num">50+</span><span class="hstat-lbl">Dining Options</span></div>
+    <div class="hstat"><span class="hstat-num">5,000</span><span class="hstat-lbl">Parking Spots</span></div>
+    <div class="hstat"><span class="hstat-num">24/7</span><span class="hstat-lbl">Security</span></div>
+  </div>
+</section>
+
+<!-- ─── STORES ─── -->
+<section id="stores">
+  <div class="sec-eyebrow">Our Brands</div>
+  <h2 class="sec-title">Featured <span>Stores</span></h2>
+  <p class="sec-sub">From global luxury fashion to tech giants and lifestyle brands — discover the finest retail collection in one place.</p>
+
+  <div class="stores-filter">
+    <button class="sfbtn active" onclick="filterStores('all',this)">All</button>
+    <button class="sfbtn" onclick="filterStores('fashion',this)">👗 Fashion</button>
+    <button class="sfbtn" onclick="filterStores('electronics',this)">📱 Electronics</button>
+    <button class="sfbtn" onclick="filterStores('beauty',this)">💄 Beauty</button>
+    <button class="sfbtn" onclick="filterStores('sports',this)">⚽️ Sports</button>
+    <button class="sfbtn" onclick="filterStores('lifestyle',this)">🏠 Lifestyle</button>
+    <button class="sfbtn" onclick="filterStores('kids',this)">🧸 Kids</button>
+  </div>
+
+  <div class="stores-grid" id="storesGrid">
+
+    <div class="store-card reveal" data-cat="fashion">
+      <div class="store-img-wrap">
+        <img class="store-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75" onerror="this.style.background='#1A1A28';this.style.minHeight='180px'" alt="Zara">
+        <span class="store-tag">Fashion</span>
+        <span class="store-floor-badge">Floor 1</span>
+      </div>
+      <div class="store-body">
+        <div class="store-name">ZARA</div>
+        <div class="store-category">Fast Fashion · Apparel</div>
+        <p class="store-desc">Global fashion giant offering the latest runway-inspired trends for men, women, and kids. New collections arrive twice a week.</p>
+        <div class="store-meta">
+          <span class="store-hours">🕐 10 AM – 10 PM</span>
+          blending Scandinavian minimalism with Indian sensibilities — transform your living space with style.</p>
+        <div class="store-meta">
+          <span class="store-hours">🕐 10 AM – 9 PM</span>
+          <span class="store-rating">⭐️ 4.5</span>
+        </div>
+      </div>
+    </div>
+    <div class="store-card reveal" data-cat="fashion">
+      <div class="store-img-wrap">
+        <img class="store-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=75" onerror="this.style.background='#1A1A28';this.style.minHeight='180px'" alt="H&M">
+        <span class="store-tag">Fashion</span>
+        <span class="store-floor-badge">Floor 1</span>
+      </div>
+      <div class="store-body">
+        <div class="store-name">H&M</div>
+        <div class="store-category">Fashion · Accessories</div>
+        <p class="store-desc">Affordable fashion for the whole family. H&M blends contemporary design with conscious materials — style that doesn't cost the earth.</p>
+        <div class="store-meta">
+          <span class="store-hours">🕐 10 AM – 10 PM</span>
+          <span class="store-rating">⭐️ 4.5</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="store-card reveal" data-cat="kids">
+      <div class="store-img-wrap">
+        <img class="store-img" src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=600&q=75" onerror="this.style.background='#1A1A28';this.style.minHeight='180px'" alt="Toys Kingdom">
+        <span class="store-tag">Kids</span>
+        <span class="store-floor-badge">Floor 4</span>
+      </div>
+      <div class="store-body">
+        <div class="store-name">Toys Kingdom</div>
+        <div class="store-category">Toys · Games · Learning</div>
+        <p class="store-desc">A wonderland for children — 10,000 sq ft of the world's best toys, LEGO, board games, educational kits, and interactive play zones.</p>
+        <div class="store-meta">
+          <span class="store-hours">🕐 10 AM – 10 PM</span>
+          <span class="store-rating">⭐️ 4.9</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="store-card reveal" data-cat="electronics">
+      <div class="store-img-wrap">
+        <img class="store-img" src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&q=75" onerror="this.style.background='#1A1A28';this.style.minHeight='180px'" alt="Samsung">
+        <span class="store-tag">Electronics</span>
+        <span class="store-floor-badge">Floor 2</span>
+      </div>
+      <div class="store-body">
+        <div class="store-name">Samsung Experience</div>
+        <div class="store-category">Technology · Smart Devices</div>
+        <p class="store-desc">The full Samsung ecosystem — smartphones, tablets, TVs, home appliances, and wearables. Try before you buy with in-store demonstrations.</p>
+        <div class="store-meta">
+          <span class="store-hours">🕐 10 AM – 10 PM</span>
+          <span class="store-rating">⭐️ 4.6</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── HIGHLIGHTS ─── -->
+<div id="highlights">
+  <div class="highlight-visual">
+    <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=900&q=80"
+         onerror="this.style.background='#141420';this.style.minHeight='400px'" alt="Mall Interior">
+    <div class="highlight-visual-overlay"></div>
+    <div class="highlight-label">
+      <div class="hl-tag">Architecture</div>
+      <div class="hl-title">Iconic Glass Atrium &<br>Skylit Promenade</div>
+    </div>
+  </div>
+  <div class="highlight-info">
+    <div class="hinfo-card">
+      <div class="hinfo-num">350+</div>
+      <div class="hinfo-title">World-Class Brands</div>
+      <p class="hinfo-desc">From international luxury labels to beloved Indian brands — curated across 6 floors of premium retail space spanning 1.2 million sq ft.</p>
+    </div>
+    <div class="hinfo-card">
+      <div class="hinfo-num">50+</div>
+      <div class="hinfo-title">Dining & Entertainment</div>
+      <p class="hinfo-desc">A dedicated Food Court, fine dining restaurants, a 12-screen multiplex cinema, a rooftop bar, and an indoor adventure zone all under one roof.</p>
+    </div>
+  </div>
+</div>
+<!-- ─── FLOOR GUIDE ─── -->
+<section id="floors">
+  <div class="sec-eyebrow">Navigate the Mall</div>
+  <h2 class="sec-title">Floor <span>Directory</span></h2>
+  <p class="sec-sub">Six levels of world-class shopping and entertainment. Use the floor guide to plan your visit.</p>
+
+  <div class="floors-layout">
+    <div class="floor-tabs" id="floorTabs">
+      <button class="floor-tab active" onclick="showFloor(0,this)"><span class="ftab-num">G</span><div class="ftab-info"><div class="ftab-name">Ground Floor</div><div class="ftab-stores">Fashion · Accessories</div></div></button>
+      <button class="floor-tab" onclick="showFloor(1,this)"><span class="ftab-num">1</span><div class="ftab-info"><div class="ftab-name">First Floor</div><div class="ftab-stores">Electronics · Sports</div></div></button>
+      <button class="floor-tab" onclick="showFloor(2,this)"><span class="ftab-num">2</span><div class="ftab-info"><div class="ftab-name">Second Floor</div><div class="ftab-stores">Beauty · Lifestyle</div></div></button>
+      <button class="floor-tab" onclick="showFloor(3,this)"><span class="ftab-num">3</span><div class="ftab-info"><div class="ftab-name">Third Floor</div><div class="ftab-stores">Kids · Toys · Gaming</div></div></button>
+      <button class="floor-tab" onclick="showFloor(4,this)"><span class="ftab-num">4</span><div class="ftab-info"><div class="ftab-name">Fourth Floor</div><div class="ftab-stores">Food Court · Dining</div></div></button>
+      <button class="floor-tab" onclick="showFloor(5,this)"><span class="ftab-num">5</span><div class="ftab-info"><div class="ftab-name">Fifth Floor</div><div class="ftab-stores">Cinema · Entertainment</div></div></button>
+    </div>
+
+    <div id="floorPanels">
+      <div class="floor-content active" id="floor-0">
+        <div class="floor-header">
+          <div class="floor-header-left">
+            <div class="fh-level">Ground Floor · Level G</div>
+            <div class="fh-name">Fashion & Accessories Hub</div>
+            <div class="fh-desc">International fashion brands, accessories, footwear, and the main mall entrance with concierge services.</div>
+          </div>
+        </div>
+        <div class="floor-stores-grid">
+          <div class="floor-store-item"><span class="fsi-icon">👗</span><div><div class="fsi-name">ZARA</div><div class="fsi-cat">Fashion</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">👗</span><div><div class="fsi-name">H&M</div><div class="fsi-cat">Fashion</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">💼</span><div><div class="fsi-name">Louis Philippe</div><div class="fsi-cat">Men's Fashion</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">👠</span><div><div class="fsi-name">Steve Madden</div><div class="fsi-cat">Footwear</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">👜</span><div><div class="fsi-name">Coach</div><div class="fsi-cat">Luxury Bags</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">⌚️</span><div><div class="fsi-name">Titan</div><div class="fsi-cat">Watches</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">💎</span><div><div class="fsi-name">Tanishq</div><div class="fsi-cat">Jewellery</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🏦</span><div><div class="fsi-name">Concierge</div><div class="fsi-cat">Guest Services</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🅿️</span><div><div class="fsi-name">Parking Desk</div><div class="fsi-cat">Vehicle Services</div></div></div>
+        </div>
+      </div>
+      <div class="floor-content" id="floor-1">
+        <div class="floor-header">
+          <div class="floor-header-left">
+            <div class="fh-level">First Floor · Level 1</div>
+            <div class="fh-name">Electronics & Sports Zone</div>
+            <div class="fh-desc">Cutting-edge technology brands, sports apparel, footwear, and fitness equipment.</div>
+          </div>
+        </div>
+        <div class="floor-stores-grid">
+          <div class="floor-store-item"><span class="fsi-icon">📱</span><div><div class="fsi-name">Apple Store</div><div class="fsi-cat">Technology</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">📺</span><div><div class="fsi-name">Samsung</div><div class="fsi-cat">Electronics</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🎮</span><div><div class="fsi-name">Sony World</div><div class="fsi-cat">Gaming & AV</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">👟</span><div><div class="fsi-name">Nike</div><div class="fsi-cat">Sports</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🏃</span><div><div class="fsi-name">Adidas</div><div class="fsi-cat">Sports</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">💪</span><div><div class="fsi-name">Decathlon</div><div class="fsi-cat">Sports Equipment</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🖥</span><div><div class="fsi-name">Croma</div><div class="fsi-cat">Electronics</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">📸</span><div><div class="fsi-name">Canon Studio</div><div class="fsi-cat">Cameras</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🔋</span><div><div class="fsi-name">Dyson</div><div class="fsi-cat">Home Tech</div></div></div>
+        </div>
+      </div>
+
+      <div class="floor-content" id="floor-2">
+        <div class="floor-header">
+          <div class="floor-header-left">
+            <div class="fh-level">Second Floor · Level 2</div>
+            <div class="fh-name">Beauty & Lifestyle</div>
+            <div class="fh-desc">Premium beauty, skincare, fragrances, books, stationery, and home décor brands.</div>
+          </div>
+        </div>
+        <div class="floor-stores-grid">
+          <div class="floor-store-item"><span class="fsi-icon">💄</span><div><div class="fsi-name">Sephora</div><div class="fsi-cat">Beauty</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🌸</span><div><div class="fsi-name">Bath & Body</div><div class="fsi-cat">Wellness</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🌿</span><div><div class="fsi-name">Forest Essentials</div><div class="fsi-cat">Luxury Skincare</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🏠</span><div><div class="fsi-name">Home Collective</div><div class="fsi-cat">Home Décor</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">📚</span><div><div class="fsi-name">Crossword Books</div><div class="fsi-cat">Books & Stationery</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🕯</span><div><div class="fsi-name">Fabindia</div><div class="fsi-cat">Lifestyle</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">💐</span><div><div class="fsi-name">The Body Shop</div><div class="fsi-cat">Natural Beauty</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">☕️</span><div><div class="fsi-name">Starbucks Lounge</div><div class="fsi-cat">Coffee</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🖼</span><div><div class="fsi-name">Art Gallery</div><div class="fsi-cat">Fine Art</div></div></div>
+        </div>
+      </div>
+      <div class="floor-content" id="floor-3">
+        <div class="floor-header">
+          <div class="floor-header-left">
+            <div class="fh-level">Third Floor · Level 3</div>
+            <div class="fh-name">Kids World & Gaming Zone</div>
+            <div class="fh-desc">Everything for children — toys, clothing, books, indoor play area, and a dedicated gaming arcade.</div>
+          </div>
+        </div>
+        <div class="floor-stores-grid">
+          <div class="floor-store-item"><span class="fsi-icon">🧸</span><div><div class="fsi-name">Toys Kingdom</div><div class="fsi-cat">Toys & Games</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🎮</span><div><div class="fsi-name">Game Zone</div><div class="fsi-cat">Arcade</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🧒</span><div><div class="fsi-name">Mothercare</div><div class="fsi-cat">Baby & Kids</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🧱</span><div><div class="fsi-name">LEGO Store</div><div class="fsi-cat">Educational Toys</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🎨</span><div><div class="fsi-name">Art Attack</div><div class="fsi-cat">Craft & Art</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🎪</span><div><div class="fsi-name">Kids Play Zone</div><div class="fsi-cat">Indoor Play</div></div></div>
+        </div>
+      </div>
+
+      <div class="floor-content" id="floor-4">
+        <div class="floor-header">
+          <div class="floor-header-left">
+            <div class="fh-level">Fourth Floor · Level 4</div>
+            <div class="fh-name">Food Court & Fine Dining</div>
+            <div class="fh-desc">The ultimate culinary destination — 30+ food outlets, international restaurants, and a dedicated dessert street.</div>
+          </div>
+        </div>
+        <div class="floor-stores-grid">
+          <div class="floor-store-item"><span class="fsi-icon">🍕</span><div><div class="fsi-name">Domino's</div><div class="fsi-cat">Pizza</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🍔</span><div><div class="fsi-name">Burger King</div><div class="fsi-cat">Burgers</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🍣</span><div><div class="fsi-name">Sushi Garden</div><div class="fsi-cat">Japanese</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🍛</span><div><div class="fsi-name">Biryani Palace</div><div class="fsi-cat">Indian</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🍰</span><div><div class="fsi-name">Sweet Street</div><div class="fsi-cat">Desserts</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">☕️</span><div><div class="fsi-name">Starbucks</div><div class="fsi-cat">Coffee & Snacks</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🍝</span><div><div class="fsi-name">Barbeque Nation</div><div class="fsi-cat">Fine Dining</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🥗</span><div><div class="fsi-name">Salad Lab</div><div class="fsi-cat">Healthy Food</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🧃</span><div><div class="fsi-name">Juice Junction</div><div class="fsi-cat">Beverages</div></div></div>
+        </div>
+      </div>
+      <div class="floor-content" id="floor-5">
+        <div class="floor-header">
+          <div class="floor-header-left">
+            <div class="fh-level">Fifth Floor · Level 5</div>
+            <div class="fh-name">Entertainment & Multiplex</div>
+            <div class="fh-desc">12-screen premium cinema, rooftop restaurant, bowling alley, VR experiences, and private event halls.</div>
+          </div>
+        </div>
+        <div class="floor-stores-grid">
+          <div class="floor-store-item"><span class="fsi-icon">🎬</span><div><div class="fsi-name">PVR Nexus</div><div class="fsi-cat">12-Screen Cinema</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🎳</span><div><div class="fsi-name">Strike Bowling</div><div class="fsi-cat">Bowling</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🥽</span><div><div class="fsi-name">VR World</div><div class="fsi-cat">Virtual Reality</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🍹</span><div><div class="fsi-name">Sky Lounge</div><div class="fsi-cat">Rooftop Bar</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🎤</span><div><div class="fsi-name">Event Hall</div><div class="fsi-cat">Private Events</div></div></div>
+          <div class="floor-store-item"><span class="fsi-icon">🎠</span><div><div class="fsi-name">Kids Rides</div><div class="fsi-cat">Amusement</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DINING ─── -->
+<section id="dining">
+  <div class="sec-eyebrow">Food & Beverage</div>
+  <h2 class="sec-title">Dining <span>Experiences</span></h2>
+  <p class="sec-sub">From fast-casual favourites to white-tablecloth fine dining — satisfy every craving across 50+ restaurants and cafés.</p>
+  <div class="dining-grid">
+    <div class="dining-card reveal">
+      <img class="dining-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=75"
+           onerror="this.style.background='#1A1A28';this.style.minHeight='480px'" alt="Fine Dining">
+      <div class="dining-overlay"></div>
+      <div class="dining-info">
+        <div class="di-type">Signature Restaurant</div>
+        <div class="di-name">The Grand Table</div>
+        <p class="di-desc">An elevated fine dining experience celebrating pan-Indian cuisine with modern techniques. Private dining rooms, curated wine list, and live music on weekends.</p>
+        <div class="di-meta">
+          <span class="di-tag">Fine Dining</span>
+          <span class="di-tag">Floor 5</span>
+          <span class="di-tag">Reservation Required</span>
+        </div>
+      </div>
+    </div>
+    <div class="dining-card reveal">
+      <img class="dining-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=75"
+           onerror="this.style.background='#1A1A28';this.style.minHeight='220px'" alt="Food Court">
+      <div class="dining-overlay"></div>
+      <div class="dining-info">
+        <div class="di-type">Food Court</div>
+        <div class="di-name">The Grand Food Hall</div>
+        <p class="di-desc">30+ international and local cuisines in a stunning open-plan food hall with seating for 800.</p>
+        <div class="di-meta">
+          <span class="di-tag">Multi-Cuisine</span>
+          <span class="di-tag">Floor 4</span>
+        </div>
+      </div>
+    </div>
+    <div class="dining-card reveal">
+      <img class="dining-img" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=75"
+           onerror="this.style.background='#1A1A28';this.style.minHeight='220px'" alt="Cafe">
+      <div class="dining-overlay"></div>
+      <div class="dining-info">
+        <div class="di-type">Speciality Coffee</div>
+        <div class="di-name">Starbucks Reserve</div>
+        <p class="di-desc">Exclusive Reserve Bar featuring rare single-origin coffees, nitro cold brew, and premium pastries.</p>
+        <div class="di-meta">
+          <span class="di-tag">Coffee</span>
+          <span class="di-tag">Floor 2</span>
+        </div>
+      </div>
+    </div>
+      <div class="dining-card reveal">
+      <img class="dining-img" src="https://images.unsplash.com/photo-1587899897387-091ebd01a6b2?w=600&q=75"
+           onerror="this.style.background='#1A1A28';this.style.minHeight='220px'" alt="Rooftop Bar">
+      <div class="dining-overlay"></div>
+      <div class="dining-info">
+        <div class="di-type">Rooftop Experience</div>
+        <div class="di-name">Sky Lounge</div>
+        <p class="di-desc">Panoramic city views, handcrafted cocktails, and a curated small plates menu — the city's most coveted evening spot.</p>
+        <div class="di-meta">
+          <span class="di-tag">Bar & Lounge</span>
+          <span class="di-tag">Floor 5</span>
+        </div>
+      </div>
+    </div>
+    <div class="dining-card reveal">
+      <img class="dining-img" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=75"
+           onerror="this.style.background='#1A1A28';this.style.minHeight='220px'" alt="Desserts">
+      <div class="dining-overlay"></div>
+      <div class="dining-info">
+        <div class="di-type">Desserts & Sweets</div>
+        <div class="di-name">Sweet Street</div>
+        <p class="di-desc">A dedicated dessert corridor featuring gelato, Belgian chocolates, Indian mithai, bubble waffles, and artisan ice cream.</p>
+        <div class="di-meta">
+          <span class="di-tag">Desserts</span>
+          <span class="di-tag">Floor 4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── OFFERS ─── -->
+<section id="offers">
+  <div class="sec-eyebrow">Deals & Promotions</div>
+  <h2 class="sec-title">Exclusive <span>Offers</span></h2>
+  <p class="sec-sub">Don't miss our latest deals, seasonal sales, and member-exclusive promotions happening right now.</p>
+  <div class="offers-grid">
+    <div class="offer-card reveal">
+      <img class="offer-img" src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=700&q=75"
+           onerror="this.style.background='#1A1A28'" alt="End of Season Sale">
+      <div class="offer-body">
+        <span class="offer-badge">Live Now</span>
+        <div class="offer-discount">Up to 70% OFF</div>
+        <div class="offer-title">End of Season Sale</div>
+        <p class="offer-desc">Mega discounts across 200+ fashion, electronics, and lifestyle brands. The biggest sale event of the year — don't miss out!</p>
+        <div class="offer-validity">Valid until 31st March 2025</div>
+      </div>
+    </div>
+    <div class="offer-card reveal">
+      <img class="offer-img" src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=500&q=75"
+           onerror="this.style.background='#1A1A28'" alt="Kids Offer">
+      <div class="offer-body">
+        <span class="offer-badge">Kids Special</span>
+        <div class="offer-discount">Buy 2<br>Get 1</div>
+        <div class="offer-title">Kids Fashion & Toys</div>
+        <p class="offer-desc">Buy any 2 items from the Kids floor and get the 3rd absolutely free. Valid at participating stores.</p>
+        <div class="offer-validity">Valid through April 2025</div>
+      </div>
+    </div>
+    <div class="offer-card reveal">
+      <img class="offer-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&q=75"
+           onerror="this.style.background='#1A1A28'" alt="Tech Offer">
+      <div class="offer-body">
+        <span class="offer-badge">Tech Week</span>
+        <div class="offer-discount">₹5,000<br>Cashback</div>
+        <div class="offer-title">Electronics Mega Deal</div>
+        <p class="offer-desc">Get up to ₹5,000 instant cashback on electronics purchases above ₹25,000. Use code NEXUSTECH at checkout.</p>
+        <div class="offer-validity">Limited period offer</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ─── AMENITIES ─── -->
+<section id="amenities">
+  <div class="sec-eyebrow">Facilities</div>
+  <h2 class="sec-title">World-Class <span>Amenities</span></h2>
+  <p class="sec-sub">Everything you need for a comfortable, convenient, and exceptional mall experience — all designed with you in mind.</p>
+  <div class="amenities-grid">
+    <div class="amenity-card reveal"><span class="amenity-icon">🅿️</span><div class="amenity-name">Multi-Level Parking</div><p class="amenity-desc">5,000+ parking spaces across 3 basement levels. Smart parking guidance system and EV charging stations available.</p></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">♿️</span><div class="amenity-name">Accessibility</div><p class="amenity-desc">Fully wheelchair-accessible with ramps, lifts, tactile pathways, and dedicated parking for differently-abled guests.</p></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🛁</span><div class="amenity-name">Premium Restrooms</div><p class="amenity-desc">Luxuriously appointed restrooms on every floor with baby changing facilities, family rooms, and sensory-friendly spaces.</p></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🏧</span><div class="amenity-name">ATMs & Currency</div><p class="amenity-desc">Multiple ATMs and a currency exchange counter on the Ground Floor for all your financial needs during your visit.</p></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">📶</span><div class="amenity-name">Free High-Speed WiFi</div><p class="amenity-desc">Complimentary high-speed WiFi throughout the mall. Connect to "GrandNexus_Free" and enjoy uninterrupted browsing.</p></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🎁</span><div class="amenity-name">Gift Wrapping</div><p class="amenity-desc">Complimentary premium gift wrapping service at the Customer Service desk on every floor. Custom messages available.</p></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🛒</span><div class="amenity-name">Concierge Services</div><p class="amenity-desc">Personal shopping assistance, store location help, restaurant reservations, and valet parking — all from our concierge desk.</p></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🍼</span><div class="amenity-name">Mother & Baby Room</div><p class="amenity-desc">Private nursing lounges with feeding rooms, sterilising equipment, play mats, and nappy-changing stations on every floor.</p></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🔒</span><div class="amenity-name">24/7 Security</div><p class="amenity-desc">State-of-the-art CCTV surveillance, uniformed security personnel, and a dedicated emergency response team round the clock.</p></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🐾</span><div class="amenity-name">Pet-Friendly Zones</div><p class="amenity-desc">Dedicated pet-friendly areas with water stations and rest areas. Well-behaved leashed pets welcome on select floors.</p></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🩺</span><div class="amenity-name">Medical Centre</div><p class="amenity-desc">On-site first aid and medical centre with trained paramedics available during mall hours for any health emergencies.</p></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">📦</span><div class="amenity-name">Package Delivery</div><p class="amenity-desc">Shop-and-drop service: leave your bags at the central locker room and collect at the exit. Home delivery also available.</p></div>
+  </div>
+</section>
+<!-- ─── EVENTS ─── -->
+<section id="events">
+  <div class="sec-eyebrow">What's On</div>
+  <h2 class="sec-title">Upcoming <span>Events</span></h2>
+  <p class="sec-sub">From fashion shows to live music, food festivals to exclusive brand launches — something exciting is always happening at Grand Nexus.</p>
+  <div class="events-list">
+    <div class="event-row reveal">
+      <div class="event-date-box"><div class="event-month">MAR</div><div class="event-day">15</div></div>
+      <div class="event-info">
+        <div class="event-name">Spring Fashion Week 2025</div>
+        <div class="event-details">Atrium Stage, Ground Floor · 11 AM – 8 PM · Free entry</div>
+      </div>
+      <span class="event-type-tag tag-event">Fashion</span>
+    </div>
+    <div class="event-row reveal">
+      <div class="event-date-box"><div class="event-month">MAR</div><div class="event-day">20</div></div>
+      <div class="event-info">
+        <div class="event-name">Holi Colour & Food Festival</div>
+        <div class="event-details">Food Court & Open Atrium · All Day · Free entry</div>
+      </div>
+      <span class="event-type-tag tag-food">Food</span>
+    </div>
+    <div class="event-row reveal">
+      <div class="event-date-box"><div class="event-month">MAR</div><div class="event-day">25</div></div>
+      <div class="event-info">
+        <div class="event-name">Apple Vision Pro Launch Experience</div>
+        <div class="event-details">Apple Store, Floor 1 · 10 AM – 9 PM · Free Demo Sessions</div>
+      </div>
+      <span class="event-type-tag tag-entertainment">Tech</span>
+    </div>
+    <div class="event-row reveal">
+      <div class="event-date-box"><div class="event-month">APR</div><div class="event-day">01</div></div>
+      <div class="event-info">
+        <div class="event-name">Grand Summer Sale Launch</div>
+        <div class="event-details">All Floors · 10 AM – 11 PM · Up to 60% off storewide</div>
+      </div>
+      <span class="event-type-tag tag-sale">Sale</span>
+    </div>
+    <div class="event-row reveal">
+      <div class="event-date-box"><div class="event-month">APR</div><div class="event-day">06</div></div>
+      <div class="event-info">
+        <div class="event-name">Live Jazz Night at Sky Lounge</div>
+        <div class="event-details">Sky Lounge, Floor 5 · 7 PM – 11 PM · Entry with dining reservation</div>
+      </div>
+      <span class="event-type-tag tag-entertainment">Entertainment</span>
+    </div>
+    <div class="event-row reveal">
+      <div class="event-date-box"><div class="event-month">APR</div><div class="event-day">12</div></div>
+      <div class="event-info">
+        <div class="event-name">Kids Summer Carnival</div>
+        <div class="event-details">Kids Zone, Floor 3 · 11 AM – 7 PM · Free for children under 12</div>
+      </div>
+      <span class="event-type-tag tag-event">Kids</span>
+    </div>
+  </div>
+</section>
+<!-- ─── LOCATION ─── -->
+<section id="location">
+  <div class="sec-eyebrow">Find Us</div>
+  <h2 class="sec-title">Visit <span>Grand Nexus</span></h2>
+  <p class="sec-sub">Conveniently located in the heart of Hyderabad — easily accessible by metro, road, and with abundant parking.</p>
+  <div class="location-grid">
+    <div class="location-map reveal">
+      <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=800&q=75"
+           onerror="this.style.background='#1A1A28'" alt="Mall Location Map">
+      <div class="map-pin"></div>
+      <div class="map-overlay-label">
+        <span class="mol-icon">📍</span>
+        <div class="mol-address">
+          <strong>Grand Nexus Mall</strong>
+          Survey No. 64, Hitech City Road, Madhapur,<br>Hyderabad, Telangana 500081
+        </div>
+      </div>
+    </div>
+    <div class="location-info reveal">
+      <div class="info-block">
+        <div class="ib-label">Mall Hours</div>
+        <div class="ib-content">
+          <div class="hours-grid">
+            <div class="hrow today"><span class="hrow-day">Monday (Today)</span><span class="hrow-time">10 AM – 10 PM</span></div>
+            <div class="hrow"><span class="hrow-day">Tuesday</span><span class="hrow-time">10 AM – 10 PM</span></div>
+            <div class="hrow"><span class="hrow-day">Wednesday</span><span class="hrow-time">10 AM – 10 PM</span></div>
+            <div class="hrow"><span class="hrow-day">Thursday</span><span class="hrow-time">10 AM – 10 PM</span></div>
+            <div class="hrow"><span class="hrow-day">Friday</span><span class="hrow-time">10 AM – 11 PM</span></div>
+            <div class="hrow"><span class="hrow-day">Saturday</span><span class="hrow-time">10 AM – 11 PM</span></div>
+            <div class="hrow"><span class="hrow-day">Sunday</span><span class="hrow-time">11 AM – 10 PM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="ib-label">Getting Here</div>
+        <div class="ib-content">
+          🚇 <strong>Metro:</strong> Hitech City Station (Yellow Line) — 5 min walk<br>
+          🚌 <strong>Bus:</strong> TSRTC Routes 5K, 10H, 218 — stop directly outside<br>
+          🚗 <strong>Car:</strong> Via Hitech City Road or Cyber Towers flyover<br>
+          🛺 <strong>Auto / Cab:</strong> Ola & Uber drop-off zone at main entrance
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="ib-label">Contact</div>
+        <div class="ib-content">
+          📞 +91 40 4567 8900<br>
+          📧 info@grandnexusmall.com<br>
+          🌐 www.grandnexusmall.com<br>
+          📱 Download the Grand Nexus App for offers, navigation & more
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="ib-label">Parking Info</div>
+        <div class="ib-content">
+          🅿️ 5,000 spaces across 3 basement levels<br>
+          ⚡️ 50 EV charging bays available<br>
+          💳 2-hour free parking with retail purchase above ₹500<br>
+          Valet parking available at the main entrance (₹150)
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ─── GALLERY ─── -->
+<section id="gallery">
+  <div class="gallery-title-row">
+    <div>
+      <div class="sec-eyebrow">Visual Tour</div>
+      <h2 class="sec-title">Inside <span>Grand Nexus</span></h2>
+    </div>
+    <a href="#" class="btn-outline-white" style="align-self:flex-end;">View All Photos</a>
+  </div>
+  <div class="gallery-grid">
+    <div class="gimg g1"><img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=900&q=75" onerror="this.style.background='#1A1A28'" alt="Mall Atrium"></div>
+    <div class="gimg g2"><img src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=600&q=75" onerror="this.style.background='#1A1A28'" alt="Shopping"></div>
+    <div class="gimg g3"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=75" onerror="this.style.background='#1A1A28'" alt="Fashion Store"></div>
+    <div class="gimg g4"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=75" onerror="this.style.background='#1A1A28'" alt="Restaurant"></div>
+    <div class="gimg g5"><img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=600&q=75" onerror="this.style.background='#1A1A28'" alt="Mall Interior 2"></div>
+    <div class="gimg g6"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=75" onerror="this.style.background='#1A1A28'" alt="Store Display"></div>
+  </div>
+</section>
+
+<!-- ─── NEWSLETTER ─── -->
+<section id="newsletter">
+  <h2 class="nl-title">Stay in the <span style="color:var(--gold);font-style:italic;">Loop</span></h2>
+  <p class="nl-sub">Subscribe to get early access to sales, exclusive member offers, new store arrivals, and event invitations delivered to your inbox.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="Enter your email address">
+    <button class="nl-btn">Subscribe ›</button>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand-col">
+      <span class="footer-logo">Grand <span>Nexus</span></span>
+      <p class="footer-about">Hyderabad's premier shopping, dining, and entertainment destination. Experience the extraordinary — every visit, every time.</p>
+      <div class="footer-social">
+        <a class="fsoc" href="#" title="Instagram">📸</a>
+        <a class="fsoc" href="#" title="Facebook">👍</a>
+        <a class="fsoc" href="#" title="Twitter">🐦</a>
+        <a class="fsoc" href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit</div>
+      <ul class="footer-links">
+        <li><a href="#stores">Store Directory</a></li>
+        <li><a href="#floors">Floor Guide</a></li>
+        <li><a href="#dining">Dining</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#location">Getting Here</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Experience</div>
+      <ul class="footer-links">
+        <li><a href="#offers">Current Offers</a></li>
+        <li><a href="#events">Events Calendar</a></li>
+        <li><a href="#gallery">Photo Gallery</a></li>
+        <li><a href="#">Gift Cards</a></li>
+        <li><a href="#">Loyalty Programme</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Leasing Enquiries</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press & Media</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Grand Nexus Mall · All rights reserved · Hyderabad, India</div>
+    <ul class="footer-legal">
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Cookie Policy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+// ── NAV SCROLL ──
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('btt').classList.toggle('show', window.scrollY > 400);
+}, {passive:true});
+
+// ── STORE FILTER ──
+function filterStores(cat, btn) {
+  document.querySelectorAll('.sfbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.store-card').forEach(c => {
+    c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+  });
+}
+
+// ── FLOOR GUIDE ──
+function showFloor(idx, btn) {
+  document.querySelectorAll('.floor-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.floor-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('floor-' + idx).classList.add('active');
+}
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const siblings = [...e.target.parentElement.querySelectorAll('.reveal:not(.visible)')];
+      const i = siblings.indexOf(e.target);
+      setTimeout(() => e.target.classList.add('visible'), Math.min(i * 85, 500));
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.08});
+reveals.forEach(el => io.observe(el));
+
+// ── NAV ACTIVE LINK ──
+document.querySelectorAll('.nav-center a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({behavior:'smooth'});
+  });
+});
+window.addEventListener('scroll', () => {
+  let cur = '';
+  document.querySelectorAll('section[id]').forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+  });
+  document.querySelectorAll('.nav-center a').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#'+cur ? 'var(--gold)' : '';
+  });
+}, {passive:true});
+</script>
+</body>
+</html>
